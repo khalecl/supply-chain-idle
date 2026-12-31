@@ -1,144 +1,49 @@
-# 🏭 Supply Chain Idle
+# Supply Chain Idle
 
-A 3D supply chain management simulation game built with React, Three.js, and Zustand.
+React 18, Vite, Zustand and Three.js r128. Styling is plain CSS in `src/index.css` (Tailwind is no longer needed).
 
-**This is NOT a clicker game** — it's a strategic simulation where you build farms, warehouses, and factories, manage production timers, and make market timing decisions.
+    npm install
+    npm run dev          # play locally
+    npm test             # simulated players: loop times, balance, dead ends
+    npm run build        # dist/ for GitHub Pages or Vercel
+    npm run build:share  # dist-share/ for hosts that will not serve .glb files
 
-![Supply Chain Idle](https://img.shields.io/badge/status-MVP-yellow) ![React](https://img.shields.io/badge/React-18-blue) ![Three.js](https://img.shields.io/badge/Three.js-r160-green)
+## Where things are
 
-## 🎮 How to Play
+| File | What it does |
+|---|---|
+| `src/data/economy.js` | Everything that can be made, bought or unlocked: 30 goods, 6 crops, 17 workshops, 7 minerals, 12 town levels, land prices, decorations. Change balance here. |
+| `src/data/layout.js` | Where districts, plots and roads are, and where decorations may stand. |
+| `src/store/gameStore.js` | All rules and state. `RULES` holds the protected numbers; `TUNING` holds the adjustable ones. |
+| `src/lib/three-renderer.js` | Draws the store and reports taps. Holds no game state. |
+| `src/lib/shapes.js`, `src/lib/toys.js` | Hand-built toys: goods, crops, houses, mines, animals, decorations and the parts of the people. |
+| `src/lib/people.js`, `people.json` | The crew. Twelve invented people and ten recorded movements from patent2glb. No real person is included. |
+| `src/lib/cloud.js`, `firebase-config.js` | Accounts, saved towns, neighbors and hearts. |
+| `database.rules.json` | Who may read and write what in Firebase. |
+| `src/components/` | `GameUI.jsx` (market, build, town level, decorate, menu) and `Social.jsx` (account, neighbors, visits). |
+| `src/lib/credits.js` | Required NVIDIA attribution. Keep it in every release. |
 
-### Core Loop
-1. **Build Farms** ($50) → Produce cotton every 5 seconds → Harvest manually
-2. **Sell cotton** at market price OR send to a **Warehouse** ($100) → Converts to cloth (8s)
-3. **Sell cloth** OR send to a **Factory** ($200) → Produces textiles (10s)
-4. **Sell textiles** for maximum profit — market prices fluctuate ±10% every 10 seconds!
+## Switch on accounts (once, in the Firebase console of project test-7f3ce)
 
-### Strategy
-- **Quick cash:** Sell raw cotton immediately
-- **Higher margins:** Process through the full supply chain (cotton → cloth → textiles)
-- **Market timing:** Watch price arrows — sell when prices are high!
-- **Prestige:** Reset resources but keep buildings + gain permanent +5% production speed
+1. Authentication: Get started, then enable **Email/Password**.
+2. Authentication, Settings, Authorized domains: add `khalecl.github.io`.
+3. Realtime Database, Rules: keep a copy of the rules that are there now. Then merge in `database.rules.json`. It lists the nine activity folders that existed on 31 December 2026 and leaves them open as they are today. A new activity folder needs its own line.
 
-### Controls
-- **Mouse drag** — Rotate camera
-- **Right-drag** — Pan camera
-- **Scroll** — Zoom in/out
-- **Arrow keys / WASD** — Move camera
-- **D-pad buttons** — Bottom-right corner navigation
-- **ESC** — Cancel building placement
+Until then the game plays normally and saves on the device. Players sign in with a name. The game turns the name into a made-up address, because Firebase needs one; no e-mail is ever sent, so a lost password can't be reset by the player. You can delete the account in the Firebase console.
 
-## 🚀 Quick Start
+To test without touching live data: `npx firebase-tools emulators:start --only auth,database`, then open the dev server with `?emu` at the end of the address.
 
-```bash
-# Clone the repo
-git clone https://github.com/YOUR_USERNAME/supply-chain-idle.git
-cd supply-chain-idle
+## Add another NVIDIA model
 
-# Install dependencies
-npm install
+1. Add a line to `tools/models.json`: the asset name, a short `id`, a target triangle count (`tris`) and texture size (`alb`).
+2. `pip install usd-core numpy pillow` and `npm i -g gltfpack`
+3. `python tools/fetch.py ./usd tools/models.json`
+4. `python tools/usd2glb.py ./usd ./out tools/models.json your_id`
+5. Copy `out/glb/your_id.glb` to `public/models/`, add it to `src/lib/manifest.js` and `src/lib/credits.js`, then use it in `src/lib/three-renderer.js`.
 
-# Start dev server
-npm run dev
-```
+## Credits
 
-Open `http://localhost:3000` in your browser.
+People: looks and movements from https://github.com/khalecl/patent2glb (all invented), redrawn as toys.
 
-## 📦 Build for Production
-
-```bash
-npm run build
-npm run preview
-```
-
-The built files will be in `dist/`.
-
-## 🗂️ Project Structure
-
-```
-supply-chain-idle/
-├── index.html              # Entry HTML
-├── package.json            # Dependencies & scripts
-├── vite.config.js          # Vite configuration
-├── tailwind.config.js      # Tailwind CSS config
-├── postcss.config.js       # PostCSS config
-├── public/
-│   ├── favicon.svg         # Browser tab icon
-│   └── models/             # 3D GLB models
-│       ├── characters/     # Worker models
-│       ├── landscape/      # Trees, rocks, mountains, bushes
-│       ├── items/          # Cotton, cloth, textile models
-│       ├── effects/        # Particle effect models
-│       └── vehicles/       # Cart, truck models
-└── src/
-    ├── main.jsx            # React entry point
-    ├── App.jsx             # App wrapper + error boundary
-    ├── index.css           # Tailwind + global styles
-    ├── components/
-    │   └── Game3D.jsx      # Main game UI + 3D canvas
-    ├── lib/
-    │   └── three-renderer.js  # 3D engine, model loading, world gen
-    └── store/
-        └── gameStore.js    # Zustand game state (buildings, economy, production)
-```
-
-## 🎨 3D Models
-
-The game loads GLB models from `public/models/`. If a model file is missing, the engine automatically uses a procedural fallback (colored geometric shapes), so the game always works.
-
-### Model Folders
-
-| Folder | Models | Purpose |
-|--------|--------|---------|
-| `characters/` | worker-base, worker-farmer, worker-processor, worker-factory | Decorative workers near buildings |
-| `landscape/` | tree-oak, tree-pine, rock-large, rock-small, grass-tuft, bush, mountain-low, mountain-high | World scenery |
-| `buildings/` | farm, warehouse, factory | Player-placed buildings |
-| `items/` | cotton-bundle, cloth-roll, textile-box | Decorative resource items |
-| `effects/` | smoke-particle, dust-particle, spark-particle | Particle effects |
-| `vehicles/` | cart, truck | Decorative vehicles |
-
-### Auto-Scaling
-Models are automatically scaled to fit the world proportions based on their bounding box. Target heights are defined in `three-renderer.js` → `targetSizes`. Adjust these numbers if your models look too big or small.
-
-## ⚖️ Game Balance
-
-| Building | Cost | Timer | Op Cost | Output |
-|----------|------|-------|---------|--------|
-| Farm | $50 | 5s | $1 | 1 Cotton |
-| Warehouse | $100 | 8s | $2 | Cotton → Cloth (80% ratio) |
-| Factory | $200 | 10s | $5 | 2 Cloth → 1 Textile |
-
-| Resource | Price Range | Base Price |
-|----------|-------------|------------|
-| Cotton | $1.00 — $4.00 | $2.50 |
-| Cloth | $2.00 — $8.00 | $5.00 |
-| Textiles | $5.00 — $19.00 | $12.00 |
-
-- **Starting money:** $100
-- **Market fluctuation:** ±10% every 10 seconds
-- **Prestige bonus:** +5% production speed per level (stacking)
-
-## 🛠️ Tech Stack
-
-- **React 18** + **Vite** — Fast dev server & builds
-- **Three.js r160** — 3D rendering with OrbitControls & GLTFLoader
-- **Zustand** — Lightweight state management with persistence
-- **Tailwind CSS** — Utility styling
-
-## 📋 Roadmap
-
-- [x] Core game loop (build → produce → harvest → sell)
-- [x] 3D world with GLB model loading
-- [x] Market price fluctuations
-- [x] Prestige system
-- [x] Camera controls (orbit + keyboard + D-pad)
-- [ ] Sound effects
-- [ ] Achievements system
-- [ ] Leaderboards
-- [ ] Multi-chain supply routes
-- [ ] Firebase integration
-- [ ] Mobile touch optimization
-
-## 📄 License
-
-MIT
+3D models: NVIDIA SimReady Assets, (c) NVIDIA, CC BY 4.0, https://huggingface.co/datasets/nvidia/simready-assets
+Converted to GLB, simplified and with smaller textures. The full list is in `src/lib/credits.js` and in the game menu.

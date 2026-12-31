@@ -1,0 +1,135 @@
+{
+ "vehicle_forklift_red_c01": {
+  "id": "forklift",
+  "tris": 9000,
+  "alb": 512
+ },
+ "vehicle_forklift_blue_c01": {
+  "id": "forklift_blue",
+  "tris": 9000,
+  "alb": 512
+ },
+ "construction_wheelbarrow_metal_a01": {
+  "id": "wheelbarrow",
+  "tris": 2500,
+  "alb": 512
+ },
+ "storage_crate_wooden_a01": {
+  "id": "crate_wood",
+  "tris": 1500,
+  "alb": 512,
+  "nor": 512
+ },
+ "warehouse_pallet_a01": {
+  "id": "pallet",
+  "tris": 600,
+  "alb": 512
+ },
+ "rack_long_empty_a01": {
+  "id": "rack_long",
+  "tris": 1800,
+  "alb": 512
+ },
+ "pallet_assembly_a02": {
+  "id": "pallet_boxes_low",
+  "tris": 2500,
+  "alb": 1024
+ },
+ "pallet_assembly_a05": {
+  "id": "pallet_boxes",
+  "tris": 2200,
+  "alb": 1024
+ },
+ "pallet_assembly_brown_f06": {
+  "id": "pallet_strapped",
+  "tris": 2500,
+  "alb": 1024
+ },
+ "pallet_assembly_c02": {
+  "id": "pallet_yellow",
+  "tris": 3000,
+  "alb": 512,
+  "nor": 512
+ },
+ "pallet_assembly_d01": {
+  "id": "pallet_blue",
+  "tris": 3000,
+  "alb": 512,
+  "nor": 512
+ },
+ "pallet_assembly_b01": {
+  "id": "pallet_green",
+  "tris": 3000,
+  "alb": 512,
+  "nor": 512
+ },
+ "cleaning_towel_folded_b02": {
+  "id": "towel_blue",
+  "tris": 1500,
+  "alb": 512,
+  "nor": 512
+ },
+ "cleaning_towel_folded_b03": {
+  "id": "towel_check",
+  "tris": 1500,
+  "alb": 512,
+  "nor": 512
+ },
+ "cleaning_towel_folded_e01": {
+  "id": "towel_cream",
+  "tris": 1500,
+  "alb": 512,
+  "nor": 512
+ },
+ "paper_roll_a01": {
+  "id": "cloth_roll",
+  "tris": 500,
+  "alb": 512
+ },
+ "textileDecor_fabric_taiwanese_a01": {
+  "id": "fabric_floral",
+  "tris": 2000,
+  "alb": 1024,
+  "nor": 512
+ },
+ "textileDecor_rug_a01": {
+  "id": "rug",
+  "tris": 600,
+  "alb": 1024
+ },
+ "warehouse_conveyorBelt_a05": {
+  "id": "conveyor_roller",
+  "tris": 5000,
+  "alb": 512
+ },
+ "furniture_workbench_standard_e01": {
+  "id": "workbench",
+  "tris": 4500,
+  "alb": 512
+ },
+ "warehouse_cardboardBox_sealed_b01": {
+  "id": "box",
+  "tris": 300,
+  "alb": 512
+ },
+ "handTruck_convertible_steel_orange_a01": {
+  "id": "hand_truck",
+  "tris": 3000,
+  "alb": 512
+ },
+ "crate_plywood_b03": {
+  "id": "crate_plywood",
+  "tris": 900,
+  "alb": 512
+ },
+ "vehicle_bicycle_green_a01": {
+  "id": "bicycle",
+  "tris": 5000,
+  "alb": 512
+ },
+ "table_packing_heavyduty_c02": {
+  "id": "table",
+  "tris": 1500,
+  "alb": 512
+ }
+}

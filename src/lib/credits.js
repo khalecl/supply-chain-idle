@@ -1,0 +1,28 @@
+// Attribution required by CC BY 4.0. Keep this list and its screen in every release.
+export const NVIDIA_ASSETS = [
+  "cleaning_towel_folded_b02",
+  "cleaning_towel_folded_b03",
+  "cleaning_towel_folded_e01",
+  "construction_wheelbarrow_metal_a01",
+  "crate_plywood_b03",
+  "furniture_workbench_standard_e01",
+  "handTruck_convertible_steel_orange_a01",
+  "pallet_assembly_a02",
+  "pallet_assembly_a05",
+  "pallet_assembly_b01",
+  "pallet_assembly_brown_f06",
+  "pallet_assembly_c02",
+  "pallet_assembly_d01",
+  "paper_roll_a01",
+  "rack_long_empty_a01",
+  "storage_crate_wooden_a01",
+  "table_packing_heavyduty_c02",
+  "textileDecor_fabric_taiwanese_a01",
+  "textileDecor_rug_a01",
+  "vehicle_bicycle_green_a01",
+  "vehicle_forklift_blue_c01",
+  "vehicle_forklift_red_c01",
+  "warehouse_cardboardBox_sealed_b01",
+  "warehouse_conveyorBelt_a05",
+  "warehouse_pallet_a01"
+]

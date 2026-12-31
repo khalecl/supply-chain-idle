@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "gbquiz":    { ".read": true, ".write": true },
+    "volquiz":   { ".read": true, ".write": true },
+    "volquiz2":  { ".read": true, ".write": true },
+    "activity1": { ".read": true, ".write": true },
+    "activity2": { ".read": true, ".write": true },
+    "quiz_ispc": { ".read": true, ".write": true },
+    "ttd":       { ".read": true, ".write": true },
+    "ttd_day3":  { ".read": true, ".write": true },
+    "pqroadmap": { ".read": true, ".write": true },
+
+    "supplyChainIdle": {
+      "saves": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['json', 'at', 'device'])",
+          "json": { ".validate": "newData.isString() && newData.val().length < 80000" },
+          "at": { ".validate": "newData.val() === now" },
+          "device": { ".validate": "newData.isString() && newData.val().length < 40" },
+          "$other": { ".validate": false }
+        }
+      },
+      "farms": {
+        ".read": true,
+        ".indexOn": ["at"],
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name', 'level', 'sold', 'at', 'json'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 20 && newData.val() === auth.token.name" },
+          "level": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000" },
+          "sold": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000000" },
+          "at": { ".validate": "newData.val() === now" },
+          "json": { ".validate": "newData.isString() && newData.val().length < 24000" },
+          "$other": { ".validate": false }
+        }
+      },
+      "hearts": {
+        "$farm": {
+          ".read": true,
+          "$from": { ".write": "auth != null && auth.uid === $from && $from !== $farm", ".validate": "newData.val() === true && root.child('supplyChainIdle/farms/' + $farm).exists()" }
+        }
+      }
+    }
+  }
+}
