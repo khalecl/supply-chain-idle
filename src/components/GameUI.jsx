@@ -7,6 +7,7 @@ import { CREW } from '../lib/people.js'
 import { AccountForm, Neighbors, VisitBar, CloudNote } from './Social.jsx'
 import { useCloud } from '../lib/cloud.js'
 import { soundOn, setSound } from '../lib/sound.js'
+import { musicOn, setMusic } from '../lib/music.js'
 import { NVIDIA_ASSETS } from '../lib/credits.js'
 
 export const usd = (n, d = 2) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`
@@ -165,13 +166,13 @@ function Dock() {
 }
 
 function Menu({ world }) {
-  const [snd, set] = useState(soundOn()), [sure, ask] = useState(false), { stats, reset } = useGame()
+  useUI(u => u.music); const music = musicOn(), [snd, set] = useState(soundOn()), [sure, ask] = useState(false), { stats, reset } = useGame()
   return (
     <Sheet title="Menu">
       <CloudNote />
-      <ul><li>Tap a building to harvest, collect or load it. Tap people, animals and things to say hello.</li><li>Keys 1, 2 and 3 harvest, collect and load everywhere. B opens Build.</li><li>Drag to move, scroll or pinch to zoom, right-drag or twist to turn.</li></ul>
+      <ul><li>Tap a building to harvest, collect or load it. Tap people, animals and things to say hello.</li><li>Keys 1, 2 and 3 harvest, collect and load everywhere. B opens Build, M turns the music on or off.</li><li>Drag to move, scroll or pinch to zoom, right-drag or twist to turn.</li></ul>
       {stats.bestLoop && <p>Fastest prestige: {Math.floor(stats.bestLoop / 60)}m {stats.bestLoop % 60}s.</p>}
-      <div className="row"><button onClick={() => { world.current?.view(); setUI({ panel: null }) }}>See the whole town</button><button onClick={() => { setSound(!snd); set(!snd) }}>Sound {snd ? 'on' : 'off'}</button><button className={sure ? 'warn' : ''} onClick={() => { if (sure) { reset(); setUI({ panel: null, sel: null }) } else ask(true) }}>{sure ? 'Erase the whole town?' : 'Start over'}</button></div>
+      <div className="row"><button onClick={() => { world.current?.view(); setUI({ panel: null }) }}>See the whole town</button><button aria-pressed={music} onClick={() => { setMusic(!music); setUI({ music: !music }) }}>Music {music ? 'on' : 'off'}</button><button aria-pressed={snd} onClick={() => { setSound(!snd); set(!snd) }}>Sounds {snd ? 'on' : 'off'}</button><button className={sure ? 'warn' : ''} onClick={() => { if (sure) { reset(); setUI({ panel: null, sel: null }) } else ask(true) }}>{sure ? 'Erase the whole town?' : 'Start over'}</button></div>
       <details><summary>Credits</summary><p>{NVIDIA_ASSETS.length} models from <a href="https://huggingface.co/datasets/nvidia/simready-assets" target="_blank" rel="noreferrer">NVIDIA SimReady Assets</a>, © NVIDIA, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Changed for this game: converted to GLB, simplified, smaller textures and softer colors. NVIDIA does not endorse this game.</p><p>The people are invented. Their looks and movements come from <a href="https://github.com/khalecl/patent2glb" target="_blank" rel="noreferrer">Patent2GLB</a>, redrawn as toys.</p><p className="names">{NVIDIA_ASSETS.join(', ')}</p></details>
     </Sheet>
   )

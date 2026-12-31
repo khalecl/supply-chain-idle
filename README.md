@@ -18,6 +18,7 @@ React 18, Vite, Zustand and Three.js r128. Styling is plain CSS in `src/index.cs
 | `src/lib/three-renderer.js` | Draws the store and reports taps. Holds no game state. |
 | `src/lib/shapes.js`, `src/lib/toys.js` | Hand-built toys: goods, crops, houses, mines, animals, decorations and the parts of the people. |
 | `src/lib/people.js`, `people.json` | The crew. Twelve invented people and ten recorded movements from patent2glb. No real person is included. |
+| `src/lib/music.js`, `sound.js` | Three original tunes and the sound effects, synthesized live. No audio files. |
 | `src/lib/cloud.js`, `firebase-config.js` | Accounts, saved towns, neighbors and hearts. |
 | `database.rules.json` | Who may read and write what in Firebase. |
 | `src/components/` | `GameUI.jsx` (market, build, town level, decorate, menu) and `Social.jsx` (account, neighbors, visits). |

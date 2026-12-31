@@ -7,6 +7,7 @@ import { loadAssets, World } from '../lib/three-renderer.js'
 import { RES, SHOPS, CROPS, DECOR } from '../data/economy.js'
 import { CREW } from '../lib/people.js'
 import { playSound } from '../lib/sound.js'
+import { initMusic, musicOn, setMusic } from '../lib/music.js'
 import GameUI from './GameUI.jsx'
 
 const ui = useUI.getState, setUI = useUI.setState, FACES = CREW.map((_, i) => [i, i % 3 === 0 ? 'farm' : i % 3 === 1 ? 'chef' : 'driver', i, ['#ffe9b8', '#e2d8f7', '#cdebfa', '#d9f2c9'][i % 4]])
@@ -41,11 +42,12 @@ export default function Game3D() {
     const unsub = useGame.subscribe((s, p) => { if (s.event && s.event !== p.event) playSound(s.event.up ? 'prestige' : s.event.kind) })
     const key = e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,textarea,dialog')) return
+      if (e.key === 'm') { setMusic(!musicOn()); setUI({ music: musicOn() }) }
       if (e.key === 'Escape') setUI({ mode: ui().mode === 'visit' ? 'visit' : 'play', place: null, sel: null, panel: null }); if (ui().mode !== 'play') return
       const what = { 1: 'field', 2: 'collect', 3: 'load' }[e.key]; if (what) useGame.getState().actAll(what); if (e.key === 'b') setUI({ panel: 'build', plot: undefined })
     }
-    addEventListener('keydown', key); addEventListener('pagehide', saveGame); document.addEventListener('visibilitychange', saveGame); if (import.meta.env.DEV) { window.__game = useGame; window.__ui = useUI }
-    return () => { dead = true; clearInterval(timer); clearInterval(saver); unsub(); removeEventListener('keydown', key); removeEventListener('pagehide', saveGame); document.removeEventListener('visibilitychange', saveGame); world.current?.dispose(); world.current = null }
+    const hush = initMusic(); addEventListener('keydown', key); addEventListener('pagehide', saveGame); document.addEventListener('visibilitychange', saveGame); if (import.meta.env.DEV) { window.__game = useGame; window.__ui = useUI }
+    return () => { dead = true; hush(); clearInterval(timer); clearInterval(saver); unsub(); removeEventListener('keydown', key); removeEventListener('pagehide', saveGame); document.removeEventListener('visibilitychange', saveGame); world.current?.dispose(); world.current = null }
   }, [])
 
   // Decoration pictures are made the first time they are needed
